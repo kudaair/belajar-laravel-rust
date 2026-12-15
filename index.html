@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laravel Rust — Panduan Bahasa Indonesia</title>
+  <meta name="description" content="Belajar Laravel Rust dari rute pertama sampai deployment, dengan contoh Papan Catatan, latihan, dan kuis dalam bahasa Indonesia.">
+  <link rel="icon" href="assets/laravel.svg">
+  <link rel="stylesheet" href="style.css?v=1.2.0">
+  <script defer src="ui.js?v=1.2.0"></script>
+  <script defer src="editions.js"></script>
+  <script defer src="load.js"></script>
+</head>
+<body>
+  <a class="skip" href="#materi">Lewati ke materi</a>
+  <header class="top">
+    <button id="menu" class="square" aria-label="Buka kurikulum" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+    <a class="brand" href="?materi=pengenalan" aria-label="Laravel Rust, halaman awal">
+      <span class="logos"><img src="assets/laravel.svg" width="35" alt=""><img src="assets/rust.svg" width="28" alt=""></span>Laravel Rust
+    </a>
+    <button id="edition" aria-label="Pilih versi dokumentasi" aria-haspopup="dialog"><span></span><span data-icon="down"></span></button>
+    <button id="search" aria-label="Cari materi" aria-haspopup="dialog"><span data-icon="search"></span><span>Cari materi...</span><kbd>Ctrl K</kbd></button>
+    <div class="tools">
+      <button id="saved" class="square" aria-label="Materi tersimpan" title="Materi tersimpan" data-icon="bookmarks"></button>
+      <button id="theme" class="square" aria-label="Tema gelap" title="Tema gelap"></button>
+      <span class="separator"></span>
+      <a href="https://github.com/laravel/rust-framework" aria-label="Laravel Rust di GitHub" target="_blank" rel="noopener"><img width="20" src="assets/github.svg" alt=""><span>GitHub</span><span data-icon="external"></span></a>
+    </div>
+  </header>
+  <div id="shade" hidden></div>
+  <aside id="sidebar" aria-label="Daftar materi">
+    <div class="side-title">Kurikulum <button id="collapse" class="square" title="Tutup semua bab" aria-label="Tutup semua bab" data-icon="fold"></button><button id="close-menu" class="square" aria-label="Tutup kurikulum" data-icon="x"></button></div>
+    <nav id="chapters" aria-label="Kurikulum"></nav>
+    <a href="?latihan" id="practice-link"><span data-icon="code"></span><span>Latihan mandiri</span><span data-icon="right"></span></a>
+    <div id="progress"></div>
+  </aside>
+  <div class="layout">
+    <main id="materi" tabindex="-1"></main>
+    <aside class="rail"><nav aria-label="Di halaman ini" id="toc"></nav></aside>
+    <footer>
+      <a target="_blank" rel="noopener">Laravel Rust <b></b><span data-icon="external"></span></a>
+      <button id="footer-version" aria-haspopup="dialog">Materi <b></b><span data-icon="down"></span></button>
+    </footer>
+  </div>
+  <dialog id="finder" aria-labelledby="find-title">
+    <div class="dialog-head"><strong id="find-title"></strong><button class="square" aria-label="Tutup" data-icon="x"></button></div>
+    <label class="query"><span data-icon="search"></span><input type="search" autocomplete="off" placeholder="Cari topik atau potongan kode..." aria-label="Kata kunci"></label>
+    <div id="results"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+  <noscript>Aktifkan JavaScript untuk membuka materi dan latihan interaktif.</noscript>
+</body>
+</html>

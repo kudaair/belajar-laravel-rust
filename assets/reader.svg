@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1"><stop stop-color="#ff913f"/><stop offset=".58" stop-color="#ff6329"/><stop offset="1" stop-color="#ef4014"/></linearGradient>
+    <linearGradient id="cover" x2="0.4" y2="1"><stop stop-color="#454552"/><stop offset="1" stop-color="#232431"/></linearGradient>
+    <path id="star" d="M0 -9Q0 -1 8 0Q0 1 0 9Q0 1 -8 0Q0 -1 0 -9Z"/>
+    <g id="legs" stroke="#922e19" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#f54b16" d="M116 125Q76 130 75 166Q78 173 84 166Q93 151 119 146M113 145Q87 155 95 180Q99 185 104 178Q104 167 125 159M134 150Q111 168 119 187Q123 191 128 185L148 158"/>
+      <path fill="#fa511c" d="M111 112Q79 119 63 97L53 103Q58 131 100 136Z"/>
+    </g>
+    <g id="claw" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#9b341c" stroke-width="3" fill="url(#shell)" d="M58 114C34 111 16 84 29 60Q35 48 39 56L52 77L62 57Q64 52 70 59C87 79 82 111 58 114Z"/>
+      <path fill="#ed431a" d="M28 86Q52 122 77 88Q74 109 58 112Q35 108 28 86"/>
+      <path d="M33 77Q33 71 36 66M68 68L70 72" stroke="#ffbf75" stroke-width="4"/>
+    </g>
+    <g id="eye"><ellipse rx="7.2" ry="10" fill="#261c24"/><circle cx="2" cy="-3" r="2.6" fill="white"/></g>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="165" cy="188" rx="113" ry="9" fill="#e88537" opacity=".18"/>
+    <ellipse cx="168" cy="187" rx="78" ry="5" fill="#db6424" opacity=".17"/>
+    <g stroke="#ed7a3a" stroke-width="3.5">
+      <path d="m85 34 -9 7 9 6m21 -13 9 7 -9 6M99 29l-8 23"/>
+      <path d="M246 18q-8 -3 -8 5v5q0 6 -6 6 6 0 6 6v5q0 8 8 5m12 -32q8 -3 8 5v5q0 6 6 6 -6 0 -6 6v5q0 8 -8 5"/>
+    </g>
+    <g fill="#ffae23" stroke="#ed8516" stroke-width="1.5"><use href="#star" x="49" y="139"/><use href="#star" x="209" y="27"/><use href="#star" x="292" y="121"/></g>
+    <g stroke="#fd9f4b" stroke-width="2.8"><path d="m21 44 -6 -6m17 -1 -2 -7m-18 26 -7 -2M296 68l8 -6m-4 17 9 -1M132 43l-2 -5m11 1 2 -6"/></g>
+    <use href="#legs"/><use href="#legs" transform="translate(330 0) scale(-1 1)"/>
+    <use href="#claw" transform="rotate(-13 58 110)"/><use href="#claw" transform="translate(329 6) scale(-1 1) rotate(-17 58 110)"/>
+    <path d="M92 96 83 81 102 83Q116 58 147 55L154 44 165 53 180 44 183 55Q211 57 229 83L246 79 239 96 252 103 241 111Q244 152 204 157H125Q84 154 88 111L77 104Z" stroke="#982e19" stroke-width="3" fill="url(#shell)"/>
+    <path d="M109 84Q118 70 138 66m7 -1 2 -.4" stroke="#ffc17d" stroke-width="5"/>
+    <path d="M89 115Q98 142 145 146H188Q235 145 240 115Q237 159 211 157H121Q93 155 89 115" fill="#e94317"/>
+    <g fill="#e74325"><ellipse cx="117" cy="113" rx="11" ry="5.5"/><ellipse cx="212" cy="113" rx="11" ry="5.5"/></g>
+    <use href="#eye" x="135" y="97"/><use href="#eye" x="194" y="97"/>
+    <path d="M156 107q8 11 17 0" stroke="#3b1c1a" stroke-width="3.5"/>
+    <g transform="rotate(-3 166 153)">
+      <path d="M160 134Q138 117 102 119L111 173Q150 175 163 188Q184 174 223 177L231 119Q195 116 167 133Z" fill="#fff7df" stroke="#373039" stroke-width="2.6"/>
+      <path d="M104 124Q137 123 163 138Q188 125 229 123M106 129L139 134M192 131 224 128" stroke="#d4ae7e" stroke-width="2"/>
+      <path d="M165 194Q132 182 104 182L94 125Q130 127 160 138H171Q201 127 238 126L228 182Q195 183 165 194Z" fill="url(#cover)" stroke="#28202b" stroke-width="3"/>
+      <path d="M160 140 161 190M171 140 170 190" stroke="#666370" stroke-width="2.4"/>
+      <path d="M101 132 151 142M181 142 230 132" stroke="#555560" stroke-width="1.8"/>
+      <path d="M193 139v10l6 -6 6 3v-10" fill="#ff7133"/>
+      <g transform="matrix(1 .18 .12 1 115 136)" stroke="#ff7039" stroke-width="2.3">
+        <path d="M0 5 8 0 16 5 16 15 24 10 24 4 31 0 38 4 38 12 31 16 31 24 16 33 0 24Z"/><path d="M0 5 8 10 16 5M8 10V20L16 25 31 16M8 20 16 15M16 25V33M24 4 31 8 38 4M31 8V16L24 12"/>
+      </g>
+      <path d="m192 158 22 -5m-22 11 16 -4" stroke="#86828b" stroke-width="2"/>
+    </g>
+  </g>
+</svg>
