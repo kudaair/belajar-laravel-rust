@@ -34,6 +34,8 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main'
     permissions:
+      actions: read
+      checks: read
       pages: write
       id-token: write
     runs-on: ubuntu-latest
@@ -41,5 +43,18 @@ jobs:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
+      # Saat sumber Pages masih branch main, GitHub juga menerbitkan salinan tanpa build.
+      - name: Tunggu publikasi bawaan untuk commit ini jika ada
+        if: github.event_name == 'push'
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          run=$(gh api "repos/$GH_REPO/actions/runs?head_sha=$GITHUB_SHA" \
+            --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment" and .status != "completed")][0].id // empty')
+          if [ -n "$run" ]; then
+            gh run watch "$run" --interval 5
+          fi
       - id: publish
         uses: actions/deploy-pages@v5

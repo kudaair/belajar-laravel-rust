@@ -89,7 +89,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 ## GitHub Pages dan Google Search Console
 
-1. Di [Settings → Pages](https://github.com/kudaair/belajar-laravel-rust/settings/pages), pilih **Build and deployment → Source → GitHub Actions**, bukan publikasi langsung dari branch. Alamat publik tetap sama.
+1. Di [Settings → Pages](https://github.com/kudaair/belajar-laravel-rust/settings/pages), pilih **Build and deployment → Source → GitHub Actions**. Alamat publik tetap sama. Selama sumbernya masih branch, GitHub dapat menerbitkan salinan tanpa build. Workflow buku menunggu publikasi bawaan untuk commit yang sama agar hasil statis terbit terakhir.
 2. Push ke `main`. [Workflow Pages](https://github.com/kudaair/belajar-laravel-rust/actions/workflows/pages.yml) memeriksa materi, membuat HTML statis, dan menerbitkan isi `dist/`. Workflow juga bisa dijalankan lewat **Run workflow** pada `main`.
 3. Di [Google Search Console](https://search.google.com/search-console), tambahkan properti **URL prefix** `https://kudaair.github.io/belajar-laravel-rust/`. Pilih **HTML tag**. Salin hanya nilai `content` ke [Settings → Secrets and variables → Actions → Variables](https://github.com/kudaair/belajar-laravel-rust/settings/variables/actions) dengan nama `GOOGLE_SITE_VERIFICATION`. Nilai ini akan tampil di HTML publik. Jangan masukkan token akses atau kata sandi.
 4. Jalankan ulang lewat **Run workflow**. Setelah deployment berhasil, klik **Verify** di Google. Pertahankan variabel agar verifikasi tetap berlaku. Jika properti sudah terverifikasi dengan metode lain, langkah tag ini tidak diperlukan.
