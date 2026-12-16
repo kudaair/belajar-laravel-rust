@@ -12,7 +12,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 Buka [http://127.0.0.1:8080](http://127.0.0.1:8080). Tekan `Ctrl+C` di terminal untuk menghentikan server. Jika port 8080 sudah dipakai, ganti nomor port pada perintah dan alamat browser.
 
-Buku ini menggunakan HTML, CSS, dan JavaScript tanpa proses build. Kamu tidak perlu memasang Rust atau database untuk membaca buku. Untuk menjalankan contoh aplikasi di komputermu, ikuti materi **Persiapan & Instalasi**. Simulasi rute di halaman pertama tidak menjalankan kode Rust.
+[Baca di GitHub Pages](https://kudaair.github.io/belajar-laravel-rust/). Untuk pratinjau sumber lokal, cukup gunakan Python seperti di atas. Untuk membuat HTML statis seperti pada situs publik, gunakan Node.js 24 tanpa `npm install`. Rust dan database hanya diperlukan untuk mengerjakan contoh aplikasi. Simulasi rute di halaman pertama tidak menjalankan kode Rust.
 
 ## Jalur belajar
 
@@ -78,7 +78,24 @@ node check.mjs
 
 Pemeriksaan mencakup urutan versi, keunikan slug, tautan internal, pilihan kuis, teks salinan kode, dan tipe migrasi untuk Laravel Rust 0.2.0 serta 0.3.0. Pemeriksaan ini tidak mengompilasi contoh Rust. Jalankan contoh yang berubah di proyek latihan yang sesuai.
 
-Buka buku di browser, lalu uji perpindahan antara edisi baru dan arsip. Pastikan nomor versi di footer, pencarian, dan progres sesuai edisi. Setelah siap, terbitkan `index.html`, `style.css`, berkas JavaScript di direktori utama, `assets/`, dan seluruh `editions/` ke hosting statis. Pertahankan folder edisi lama agar tautan arsip tetap bisa dibuka.
+Untuk melihat hasil publikasi lokal:
+
+```bash
+node build.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+`dist/` dibuat ulang setiap build. Jangan edit atau commit hasilnya. Uji [materi terbaru](http://127.0.0.1:8080/docs/latest/migrasi/), [arsip](http://127.0.0.1:8080/docs/1.0.0/migrasi/), dan [latihan](http://127.0.0.1:8080/latihan/). Tautan lama dengan parameter `materi`, `bab`, `latihan`, dan `versi` tetap berfungsi dengan JavaScript. Tautan bernomor mengunci edisi; `latest` mengikuti edisi terbaru.
+
+## GitHub Pages dan Google Search Console
+
+1. Di [Settings → Pages](https://github.com/kudaair/belajar-laravel-rust/settings/pages), pilih **Build and deployment → Source → GitHub Actions**, bukan publikasi langsung dari branch. Alamat publik tetap sama.
+2. Push ke `main`. [Workflow Pages](https://github.com/kudaair/belajar-laravel-rust/actions/workflows/pages.yml) memeriksa materi, membuat HTML statis, dan menerbitkan isi `dist/`. Workflow juga bisa dijalankan lewat **Run workflow** pada `main`.
+3. Di [Google Search Console](https://search.google.com/search-console), tambahkan properti **URL prefix** `https://kudaair.github.io/belajar-laravel-rust/`. Pilih **HTML tag**. Salin hanya nilai `content` ke [Settings → Secrets and variables → Actions → Variables](https://github.com/kudaair/belajar-laravel-rust/settings/variables/actions) dengan nama `GOOGLE_SITE_VERIFICATION`. Nilai ini akan tampil di HTML publik. Jangan masukkan token akses atau kata sandi.
+4. Jalankan ulang lewat **Run workflow**. Setelah deployment berhasil, klik **Verify** di Google. Pertahankan variabel agar verifikasi tetap berlaku. Jika properti sudah terverifikasi dengan metode lain, langkah tag ini tidak diperlukan.
+5. Di **Sitemaps**, kirim [sitemap.xml](https://kudaair.github.io/belajar-laravel-rust/sitemap.xml). Gunakan **URL Inspection → Test Live URL → Request Indexing** untuk halaman utama atau materi prioritas. Google menentukan sendiri kapan dan apakah halaman diindeks.
+
+Sitemap hanya memuat URL canonical. Halaman yang identik mengarah ke salinan terbaru; materi arsip dengan isi berbeda tetap dapat diindeks. Beranda menjadi canonical materi pengenalan. Jika pindah domain atau mengganti nama repositori, sesuaikan alamat `site` di `build.mjs`, buat ulang situs, dan daftarkan alamat baru di Search Console.
 
 ## Referensi
 
