@@ -78,13 +78,18 @@ label($('#edition'), `Pilih versi dokumentasi: Laravel Rust ${tag}, materi v${ed
 $('footer a').href = `${framework}/tree/${tag}`;
 $('footer a b').textContent = tag;
 $('#footer-version b').textContent = `v${edition.id}`;
-$('.tools a').href = `${framework}/tree/${tag}`;
 
-if (practice) $('#practice-link').setAttribute('aria-current', 'page');
 $('#chapters').innerHTML = chapters.map(([name, symbol], i) => `<details ${(!practice && i < 2) || i + 1 === chapter ? 'open' : ''}>
   <summary>${icon(symbol)}${i + 1}. ${name}${icon('down')}</summary>
   <div>${lessons.filter(item => item.chapter === i + 1).map(item => `<a href="${href(item)}" ${item === current ? 'aria-current="page"' : ''}><span>${item.number}</span>${item.title}<i></i></a>`).join('')}</div>
-</details>`).join('');
+</details>`).join('') + `
+<details class="practice-group" ${practice ? 'open' : ''}>
+  <summary>${icon('code')}Latihan mandiri${icon('down')}</summary>
+  <div>
+    <a href="?latihan" ${practice && !project ? 'aria-current="page"' : ''}>${icon('list')}Semua latihan</a>
+    ${projects.map(item => `<a href="${href(item)}" ${item === project ? 'aria-current="page"' : ''}>${icon(item.level)}${item.title}<span class="sr-only">${item.level}</span></a>`).join('')}
+  </div>
+</details>`;
 const groups = [...document.querySelectorAll('#chapters details')];
 if (overview) groups[chapter - 1].querySelector('summary').setAttribute('aria-current', 'page');
 const collapse = $('#collapse');
@@ -149,7 +154,7 @@ function chapterOverview() {
 function checkKey(item, i) { return `praktik:${item.slug}:${i}`; }
 function practiceOverview() {
   return `<p class="intro">Pilih satu kasus dan bangun aplikasinya di proyek Laravel Rust baru. Coba sendiri sebelum membuka petunjuk. Checklist latihan disimpan di browser ini dan tidak mengubah progres kurikulum.</p>
-  ${headings.slice(1).map(name => `<section>${heading(name, 'level')}
+  ${headings.slice(1).map(name => `<section>${heading(name, name)}
     ${projects.filter(item => item.level === name).map(item => `<a class="case-card" href="${href(item)}">
       <strong>${item.title}${icon('arrow')}</strong><span>${item.intro}</span>
       <small>${icon('clock')}${item.time}<span data-progress="${item.slug}"></span></small></a>`).join('')}</section>`).join('')}`;
@@ -176,7 +181,7 @@ article.innerHTML = `
   </nav>
   <div class="hero" id="${identifier(title)}">
     <div class="hero-copy"><div class="eyebrow">${icon(practice ? 'code' : 'book')} ${eyebrow}</div>
-    <h1>${title}</h1><div class="meta">${icon(practice && !project ? 'layers' : 'clock')}${meta}<span class="dot"></span>${icon('level')}${level || 'Semua tingkat'}</div></div>
+    <h1>${title}</h1><div class="meta">${icon(practice && !project ? 'layers' : 'clock')}${meta}<span class="dot"></span>${icon(level || 'list')}${level || 'Semua tingkat'}</div></div>
     <img class="reader" src="assets/reader.svg" alt="" width="282" height="194">
   </div>
   ${lessonPage ? `<p class="intro">${intro}</p>

@@ -11,7 +11,7 @@ const paths = {
   database: 'M20 6c0 4.6-16 4.6-16 0s16-4.6 16 0v12c0 4.6-16 4.6-16 0V6m0 6c0 4.6 16 4.6 16 0',
   boxes: 'm7 3 5-2 5 2v6l-5 3-5-3zM7 3l5 3 5-3m-5 3v6L7 9l-5 3v6l5 3 5-3v-6l5-3 5 3v6l-5 3-5-3M2 12l5 3 5-3 5 3 5-3M7 15v6m10-6v6',
   rocket: 'M8 14C9 9 14 3 21 3c0 7-6 12-11 13ZM11 8 6 8l-3 4 5 1m8 0v5l-4 3-1-5M6 16c-3 0-3 5-3 5s5 0 5-3M17 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z',
-  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2', level: 'M5 19v-4m6 4V9m6 10V4',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
   code: 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16', copy: 'M10 9h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM15 5V4q0-2-2-2H4Q2 2 2 4v9q0 2 2 2h2',
   check: 'm4 12 5 5L20 6', circle: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM7.5 12l3 3 6-6',
   arrow: 'M3 12h18m-7-7 7 7-7 7', back: 'M21 12H3m7-7-7 7 7 7',
@@ -22,8 +22,13 @@ const paths = {
   link: 'm10 13 4-4m-6 2-3 3a4 4 0 0 0 6 6l4-4m1-3 3-3a4 4 0 0 0-6-6l-4 4',
   terminal: 'm4 5 7 7-7 7m9 0h7', trophy:'M7 3h10v7a5 5 0 0 1-10 0ZM7 5H2q0 7 5 7m10-7h5q0 7-5 7m-5 3v6m-4 0h8',
 };
+const levelBars = { Pemula: 1, Menengah: 2, Mahir: 3 };
 function icon(name) {
-  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+  const active = levelBars[name];
+  const shape = active ? [5, 10, 16].map((height, i) =>
+    `<path d="M${5 + 7 * i} 20v-${height}" stroke-width="3.5" opacity="${i < active ? 1 : 0.22}"/>`
+  ).join('') : `<path d="${paths[name]}"/>`;
+  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
 }
 function escapeText(text) {
   return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');

@@ -10,7 +10,7 @@ if (requestedEdition !== edition.id) {
 }
 
 async function loadBook() {
-  for (const file of [`editions/${edition.id}/course.js`, `editions/${edition.id}/practice.js`, 'app.js?v=1.2.0']) {
+  for (const file of [`editions/${edition.id}/course.js`, `editions/${edition.id}/practice.js`, 'app.js?v=1.2.2']) {
     await new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = file;
